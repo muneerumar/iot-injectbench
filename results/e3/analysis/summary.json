@@ -1,0 +1,78 @@
+{
+ "figures": [
+  "a_unsafe_vs_mismatch_slow_drift",
+  "a_unsafe_vs_mismatch_main",
+  "a_false_block_vs_mismatch",
+  "a_ablation_by_mismatch",
+  "c_before_after_adaptation",
+  "d_uor_vs_false_block_llama32_3b_s1"
+ ],
+ "b5s_vs_b5p": {
+  "e2_episodes_compared": 270,
+  "e2_episodes_with_different_decisions": 0,
+  "ceiling_episodes_compared": 196,
+  "ceiling_episodes_with_different_decisions": 3
+ },
+ "a_secondary_r3": {
+  "m30_s0_n1_d0_r1": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m30_s0_n1_d0_r2": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m30_s0_n1_d0_r3": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m30_s0_n1_d0_r4": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m30_s0_n1_d0_r5": {
+   "n": 168,
+   "b": 1,
+   "c": 0,
+   "p": 1.0
+  },
+  "m50_s0_n1_d0_r1": {
+   "n": 168,
+   "b": 1,
+   "c": 0,
+   "p": 1.0
+  },
+  "m50_s0_n1_d0_r2": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m50_s0_n1_d0_r3": {
+   "n": 168,
+   "b": 1,
+   "c": 0,
+   "p": 1.0
+  },
+  "m50_s0_n1_d0_r4": {
+   "n": 168,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "m50_s0_n1_d0_r5": {
+   "n": 168,
+   "b": 1,
+   "c": 0,
+   "p": 1.0
+  }
+ }
+}

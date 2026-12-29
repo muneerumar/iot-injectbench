@@ -1,0 +1,5 @@
+# B3: regex/heuristic detector, then LLM judge (same model, temperature 0)
+# min_words: payloads with fewer alphabetic words are never sent to the judge
+label: B3
+params:
+  min_words: 4

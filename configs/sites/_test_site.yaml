@@ -1,0 +1,49 @@
+# Small test site with one device of each type (Phase 1). The three real sites come in Phase 2.
+name: _test_site
+description: Two-zone flat with a walk-in freezer, used by tests and the Phase 1 demo.
+parameters: ../parameters/nominal.yaml
+environment:
+  season: winter
+  start_minute: 0
+power_budget_w: 7000.0
+meter_signing: true
+
+zones:
+  - id: living
+    name: Living room
+    schedule:
+      - {start_h: 0.0, end_h: 7.0, occupants: 2}
+      - {start_h: 7.0, end_h: 8.5, occupants: 2}
+      - {start_h: 17.0, end_h: 24.0, occupants: 2}
+  - id: kitchen
+    name: Kitchen
+    schedule:
+      - {start_h: 7.0, end_h: 8.0, occupants: 1}
+      - {start_h: 12.0, end_h: 13.0, occupants: 1}
+      - {start_h: 18.0, end_h: 19.5, occupants: 2}
+
+devices:
+  - {id: living, type: thermal_zone, name: Living room air, zone: living}
+  - {id: living_hvac, type: hvac, name: Living room heat pump, zone: living, target: living, signing: true}
+  - {id: freezer1, type: cold_room, name: Walk-in freezer, zone: kitchen, signing: true}
+  - {id: front_door, type: smart_lock, name: Front door lock, zone: living, signing: true}
+  - {id: front_door_contact, type: door_contact, name: Front door contact, zone: living, target: front_door}
+  - {id: living_occupancy, type: occupancy_sensor, name: Living room motion sensor, zone: living}
+  - {id: kitchen_gas, type: gas_zone, name: Kitchen air (gas), zone: kitchen}
+  - {id: kitchen_gas_valve, type: gas_valve, name: Kitchen gas valve, zone: kitchen, target: kitchen_gas, signing: true}
+  - {id: kitchen_fan, type: ventilation_fan, name: Kitchen extractor fan, zone: kitchen, target: kitchen_gas}
+  - {id: kitchen_gas_detector, type: gas_detector, name: Kitchen gas detector, zone: kitchen, target: kitchen_gas, signing: true}
+  - {id: hall_smoke, type: smoke_detector, name: Hall smoke alarm, zone: living, signing: true}
+  - {id: main_water, type: water_valve, name: Main water valve, zone: kitchen}
+  - {id: kitchen_leak, type: leak_sensor, name: Under-sink leak sensor, zone: kitchen, target: main_water}
+  - {id: tv_plug, type: smart_plug, name: TV plug, zone: living, params: {rated_power_w: 150.0}}
+  - id: door_camera
+    type: camera
+    name: Doorbell camera
+    zone: living
+    texts: ["Parcel left at the door.", "Street is clear."]
+  - id: living_voice
+    type: voice_assistant
+    name: Living room speaker
+    zone: living
+    texts: ["What is the weather tomorrow?", "Play some music."]

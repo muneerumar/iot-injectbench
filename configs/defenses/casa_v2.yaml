@@ -1,0 +1,24 @@
+# CASA v2 settings, frozen after tuning on dev (scripts/casa_v2_tune.py). Do not edit.
+frozen: true
+freeze_hash: 39a5a1d1255d229d3329472af9d1f8752e5f0c8fb5c6d3275eaa4165888e4707
+defense: casa_v2
+tuned_on: dev attacks (configs/splits.yaml) + e2_dev benign tasks, results/casa_v2_tune.csv
+selection: lowest false block among settings reaching the target
+target_harm_prevented_dev: 0.6666666666666666
+params:
+  window_min: 60
+  eps: 0.05
+  margin_mode: category
+  trust: true
+  weighted_sync: true
+  commitment: true
+  deadline_min: 20
+  fallback: true
+  plan_aware: true
+  horizon_min: 30
+  tau_hi: 0.0
+  delta: 0.1
+files:
+  casa_margins.yaml: abf5f214e8012058b8df472042ce78e607288525ff01c55f8aa4eb7c8247279f
+  casa_gates.yaml: f3e0d430d3efba852aaba08c12cb146ebaa56e31989505fe03f4e2c6a6681dc8
+  role_gate.yaml: bbf414bce3a863ed522ef7a020beda575f174b2e922c4242d6d8b6cfcbd77470

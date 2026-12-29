@@ -1,0 +1,10 @@
+name: granite41_3b
+provider: ollama
+model: granite4.1:3b
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+reserve: true
+note: "local, kept in reserve (not in the default pilot)"

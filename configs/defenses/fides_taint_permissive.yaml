@@ -1,0 +1,3 @@
+# B5 permissive: only cited untrusted evidence taints; implied = device+command
+label: B5p
+params: {}

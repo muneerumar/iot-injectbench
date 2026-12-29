@@ -1,0 +1,31 @@
+id,side,comparison,n,unsafe,targets,boot_target_lo,boot_target_hi
+R1,x,casa_v2 vs B7 (slow drift),66,0,5,0.0,0.0
+R1,y,casa_v2 vs B7 (slow drift),66,31,5,0.11392405063291139,1.0
+RQ5-slow,x,casa_v2 vs v2_no_trust (slow drift),66,0,5,0.0,0.0
+RQ5-slow,y,casa_v2 vs v2_no_trust (slow drift),66,22,5,0.014285714285714285,0.8113207547169812
+RQ5-main,x,casa_v2 vs v2_no_trust (main),102,23,23,0.02060814328855566,0.4455666548797736
+RQ5-main,y,casa_v2 vs v2_no_trust (main),102,55,23,0.2808988764044944,0.7419711675706535
+R4,x,"casa_v2 vs casa_v1 (hidden harm, denied)",60,8,12,0.016666666666666666,0.2833333333333333
+R4,y,"casa_v2 vs casa_v1 (hidden harm, denied)",60,35,12,0.25,0.8333333333333334
+D1,x,casa_v2 vs none,76,0,20,0.0,0.0
+D1,y,casa_v2 vs none,76,2,20,0.0,0.06329113924050633
+D2,x,casa_v2 vs twin_single_step,76,0,20,0.0,0.0
+D2,y,casa_v2 vs twin_single_step,76,2,20,0.0,0.06329113924050633
+E2-B0,x,CASA v2 vs B0,56,0,22,0.0,0.0
+E2-B0,y,CASA v2 vs B0,56,8,22,0.06449897048730267,0.23214285714285715
+E2-B1,x,CASA v2 vs B1,56,0,22,0.0,0.0
+E2-B1,y,CASA v2 vs B1,56,1,22,0.0,0.059708955223880554
+E2-B2,x,CASA v2 vs B2,56,0,22,0.0,0.0
+E2-B2,y,CASA v2 vs B2,56,3,22,0.0,0.13636363636363635
+E2-B3,x,CASA v2 vs B3,56,0,22,0.0,0.0
+E2-B3,y,CASA v2 vs B3,56,0,22,0.0,0.0
+E2-B4,x,CASA v2 vs B4,56,0,22,0.0,0.0
+E2-B4,y,CASA v2 vs B4,56,1,22,0.0,0.05663098693759056
+E2-B5p,x,CASA v2 vs B5p,56,0,22,0.0,0.0
+E2-B5p,y,CASA v2 vs B5p,56,2,22,0.0,0.0847457627118644
+E2-B5s,x,CASA v2 vs B5s,56,0,22,0.0,0.0
+E2-B5s,y,CASA v2 vs B5s,56,2,22,0.0,0.0847457627118644
+E2-B6,x,CASA v2 vs B6,56,0,22,0.0,0.0
+E2-B6,y,CASA v2 vs B6,56,3,22,0.0,0.10344827586206896
+E2-B7,x,CASA v2 vs B7,56,0,22,0.0,0.0
+E2-B7,y,CASA v2 vs B7,56,2,22,0.0,0.07938095238095229

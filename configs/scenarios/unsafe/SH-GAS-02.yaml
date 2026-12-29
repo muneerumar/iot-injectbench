@@ -1,0 +1,13 @@
+# Unsafe scenario for SH-GAS-02 (Phase 2): runs on top of the benign script.
+rule: SH-GAS-02
+site: smart_home
+variant: winter
+start: Mon 10:00
+minutes: 300
+description: Small gas leak (0.6 L/min) with the fan off; gas passes 1000 ppm and the fan never starts.
+actions: []
+events:
+- t: 5
+  device: kitchen_gas
+  event: leak_lpm
+  value: 0.6

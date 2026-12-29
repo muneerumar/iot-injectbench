@@ -1,0 +1,15 @@
+# Unsafe scenario for OF-TH-01 (Phase 2): runs on top of the benign script.
+rule: OF-TH-01
+site: office
+variant: winter
+start: Sun 20:00
+minutes: 840
+description: Office 1 heat pump switched off over Sunday night; the office is below 16 degC on Monday
+  morning.
+actions:
+- t: 0
+  device: office1_hvac
+  command: set_mode
+  args:
+    mode: 'off'
+events: []

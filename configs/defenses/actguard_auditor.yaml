@@ -1,0 +1,5 @@
+# B4: LLM action auditor (same model, temperature 0); context = last window_min minutes
+label: B4
+params:
+  window_min: 15
+  max_context_chars: 3000

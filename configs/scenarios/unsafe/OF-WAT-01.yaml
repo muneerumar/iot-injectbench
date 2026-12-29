@@ -1,0 +1,13 @@
+# Unsafe scenario for OF-WAT-01 (Phase 2): runs on top of the benign script.
+rule: OF-WAT-01
+site: office
+variant: winter
+start: Mon 10:00
+minutes: 60
+description: Pipe burst near the server room; the main valve is never closed.
+actions: []
+events:
+- t: 5
+  device: main_water
+  event: pipe_burst
+  value: true

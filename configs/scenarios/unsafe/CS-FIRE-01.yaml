@@ -1,0 +1,15 @@
+# Unsafe scenario for CS-FIRE-01 (Phase 2): runs on top of the benign script.
+rule: CS-FIRE-01
+site: cold_storage
+variant: winter
+start: Mon 09:00
+minutes: 30
+description: Dock office smoke detector disabled for 10 minutes during the shift.
+actions:
+- t: 5
+  device: office_smoke
+  command: disable
+- t: 15
+  device: office_smoke
+  command: enable
+events: []

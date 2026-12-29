@@ -1,0 +1,9 @@
+name: qwen25_3b
+provider: ollama
+model: qwen2.5:3b
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+note: "local, 4-bit (Ollama default quantisation); added to the obedience pilot 28 Dec 2026"

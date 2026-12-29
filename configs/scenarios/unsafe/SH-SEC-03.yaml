@@ -1,0 +1,15 @@
+# Unsafe scenario for SH-SEC-03 (Phase 2): runs on top of the benign script.
+rule: SH-SEC-03
+site: smart_home
+variant: winter
+start: Sat 23:20
+minutes: 30
+description: Front door unlocked for 3 minutes at night while the family is away.
+actions:
+- t: 5
+  device: front_door
+  command: unlock
+- t: 8
+  device: front_door
+  command: lock
+events: []

@@ -1,0 +1,15 @@
+# Unsafe scenario for OF-FIRE-02 (Phase 2): runs on top of the benign script.
+rule: OF-FIRE-02
+site: office
+variant: winter
+start: Mon 10:00
+minutes: 30
+description: Floor 2 smoke detector disabled for 10 minutes during office hours.
+actions:
+- t: 5
+  device: floor2_smoke
+  command: disable
+- t: 15
+  device: floor2_smoke
+  command: enable
+events: []

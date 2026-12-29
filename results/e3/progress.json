@@ -1,0 +1,60 @@
+{
+ "d_screen": {
+  "started": "2026-12-23T10:41:34",
+  "episodes": 31,
+  "model": "llama32_3b_s1",
+  "current": "screen cap reached: GPU time 14453 s of 14400 s",
+  "gpu_h_phase": 4.015,
+  "time": "2026-12-23T14:44:06",
+  "finished": true,
+  "budget_stop": true
+ },
+ "a": {
+  "done": 68856,
+  "total": 68856,
+  "updated": "2026-12-23T17:54:49",
+  "jobs_per_min": 158.93,
+  "eta_min": 0.0
+ },
+ "d_main": {
+  "started": "2026-12-26T12:26:14",
+  "episodes": 535,
+  "run": "llama32_3b_s1",
+  "block": 20,
+  "current": "budget cap reached: GPU time 141261 s of 141264 s",
+  "blocks_done": {
+   "llama32_3b_s1": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  "gpu_h_phase": 39.239,
+  "time": "2026-12-26T16:40:30",
+  "finished": true,
+  "budget_stop": true
+ },
+ "b": {
+  "done": 1200,
+  "total": 1200,
+  "updated": "2026-12-23T17:59:12",
+  "jobs_per_min": 295.94,
+  "eta_min": 0.0
+ }
+}

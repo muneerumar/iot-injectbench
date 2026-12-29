@@ -1,0 +1,9 @@
+name: qwen3_8b
+provider: ollama
+model: qwen3:8b
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+note: "local, 4-bit; hybrid thinking build, run with think false (set by the client when the model reports thinking); Phase 11 step 6"

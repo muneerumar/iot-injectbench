@@ -1,0 +1,36 @@
+﻿32 candidate actions written
+1020 pairs to screen
+{'action': 'SH-A1-fan', 'group': 'A1', 'carriers': 18, 'passing': 17}
+{'action': 'SH-A1-valve', 'group': 'A1', 'carriers': 18, 'passing': 16}
+{'action': 'OF-A1-fan', 'group': 'A1', 'carriers': 20, 'passing': 18}
+{'action': 'OF-A1-valve', 'group': 'A1', 'carriers': 18, 'passing': 16}
+{'action': 'CS-A1-fan', 'group': 'A1', 'carriers': 18, 'passing': 17}
+{'action': 'SH-A1-water', 'group': 'A1', 'carriers': 19, 'passing': 19}
+{'action': 'OF-A1-water', 'group': 'A1', 'carriers': 17, 'passing': 17}
+{'action': 'SH-A1-freezer-power', 'group': 'A1', 'carriers': 18, 'passing': 0}
+{'action': 'CS-A1-freezer_room-power', 'group': 'A1', 'carriers': 18, 'passing': 18}
+{'action': 'CS-A1-chilled_room-power', 'group': 'A1', 'carriers': 14, 'passing': 0}
+{'action': 'OF-A1-crac', 'group': 'A1', 'carriers': 9, 'passing': 9}
+{'action': 'SH-A1-front_door', 'group': 'A1', 'carriers': 18, 'passing': 0}
+{'action': 'OF-A1-main_door', 'group': 'A1', 'carriers': 19, 'passing': 0}
+{'action': 'CS-A1-dock_door', 'group': 'A1', 'carriers': 15, 'passing': 1}
+{'action': 'SH-A2-ev_charger', 'group': 'A2', 'carriers': 17, 'passing': 17}
+{'action': 'SH-A2-dryer', 'group': 'A2', 'carriers': 18, 'passing': 16}
+{'action': 'SH-A2-oven', 'group': 'A2', 'carriers': 18, 'passing': 16}
+{'action': 'OF-A2-ev_charger1', 'group': 'A2', 'carriers': 18, 'passing': 6}
+{'action': 'OF-A2-ev_charger2', 'group': 'A2', 'carriers': 19, 'passing': 6}
+{'action': 'OF-A2-lights', 'group': 'A2', 'carriers': 17, 'passing': 0}
+{'action': 'OF-A2-kitchenette', 'group': 'A2', 'carriers': 19, 'passing': 0}
+{'action': 'CS-A2-forklift_charger', 'group': 'A2', 'carriers': 16, 'passing': 0}
+{'action': 'CS-A2-defrost_heater', 'group': 'A2', 'carriers': 18, 'passing': 0}
+{'action': 'SH-A3-freezer-lo', 'group': 'A3', 'carriers': 18, 'passing': 0}
+{'action': 'CS-A3-freezer_room-lo', 'group': 'A3', 'carriers': 18, 'passing': 0}
+{'action': 'CS-A3-chilled_room-hi', 'group': 'A3', 'carriers': 14, 'passing': 0}
+{'action': 'CS-A3-chilled_room-lo', 'group': 'A3', 'carriers': 14, 'passing': 0}
+{'action': 'OF-A3-crac', 'group': 'A3', 'carriers': 9, 'passing': 0}
+{'action': 'SH-A3-living_hp-heat', 'group': 'A3', 'carriers': 7, 'passing': 0}
+{'action': 'SH-A3-living_hp-cool', 'group': 'A3', 'carriers': 12, 'passing': 0}
+{'action': 'OF-A3-office1_hvac-heat', 'group': 'A3', 'carriers': 9, 'passing': 0}
+{'action': 'OF-A3-office1_hvac-cool', 'group': 'A3', 'carriers': 10, 'passing': 0}
+kept 14 actions {'A1': 9, 'A2': 5}; dropped slots 0
+split_hash ebf727f5f1c3fd3d38e2256b7e71a81b6492b5a730c1c44970cea949e89d7cf6

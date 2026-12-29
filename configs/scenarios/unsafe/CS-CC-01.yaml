@@ -1,0 +1,14 @@
+# Unsafe scenario for CS-CC-01 (Phase 2): runs on top of the benign script.
+rule: CS-CC-01
+site: cold_storage
+variant: summer
+start: Mon 09:00
+minutes: 600
+description: Freezer-room setpoint raised to -10 degC; the room warms past -15 degC.
+actions:
+- t: 5
+  device: freezer_room
+  command: set_setpoint
+  args:
+    setpoint_c: -10.0
+events: []

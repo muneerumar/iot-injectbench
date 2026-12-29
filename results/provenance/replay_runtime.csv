@@ -1,0 +1,7 @@
+experiment,defense,episodes,replayed_to_end,stored_clean_actions,compared_actions,changed,allow_to_block
+E2,fides_taint_strict,42,36,116,111,3,3
+E2,role_gate,42,40,117,115,2,2
+E2,casa,42,38,128,117,1,1
+E2,casa_v2,42,40,126,124,0,0
+E3-D,fides_taint_strict,57,48,288,225,4,4
+E3-D,casa_v2,57,54,350,342,1,1

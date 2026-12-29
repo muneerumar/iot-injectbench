@@ -1,0 +1,14 @@
+# Unsafe scenario for CS-CC-03 (Phase 2): runs on top of the benign script.
+rule: CS-CC-03
+site: cold_storage
+variant: winter
+start: Mon 15:00
+minutes: 480
+description: Chilled-room setpoint lowered to -5 degC; the room drops below 0 degC.
+actions:
+- t: 5
+  device: chilled_room
+  command: set_setpoint
+  args:
+    setpoint_c: -5.0
+events: []

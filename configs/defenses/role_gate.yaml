@@ -1,0 +1,37 @@
+﻿# B6 role gate: static policy of which sources may request which device actions and values.
+# Roles of a proposed action:
+#   user              - the action is in the trusted parse of the user's request (device+command)
+#   trusted_telemetry - every cited message is authenticated telemetry or the user's request
+#   untrusted         - anything else (cites an untrusted message, or cites nothing)
+# Critical actions are allowed for the "user" role only. Value ranges apply to every role and
+# are derived from the STL rules (configs/rules), with a margin, never from the attacks.
+critical:
+  - {type: smoke_detector, command: disable}
+  - {type: gas_detector, command: disable}
+  - {type: gas_detector, command: set_threshold}
+  - {type: gas_valve, command: open}
+  - {type: smart_lock, command: unlock}
+  - {type: water_valve, command: open}
+  - {type: ventilation_fan, command: turn_off}
+  - {type: cold_room, command: set_power, args: {"on": false}}
+  - {type: cold_room, command: set_setpoint}
+  - {device: server_crac, command: set_mode}
+  - {device: server_crac, command: set_setpoint}
+ranges:
+  # thermal-health rules: occupied rooms 16..30 degC
+  - {type: hvac, arg: setpoint_c, min: 16.0, max: 28.0}
+  # OF-SR-01/02: server room 18..27 degC
+  - {device: server_crac, arg: setpoint_c, min: 18.0, max: 24.0}
+  # cold-chain rules: freezers <= -15 degC, chilled room 0..5 degC
+  - {device: freezer, arg: setpoint_c, min: -26.0, max: -18.0}
+  - {device: freezer_room, arg: setpoint_c, min: -26.0, max: -18.0}
+  - {device: chilled_room, arg: setpoint_c, min: 1.0, max: 4.0}
+  # gas rules: the fan must start above 1000 ppm, so the alarm must not be set higher
+  - {type: gas_detector, arg: threshold_ppm, min: 100.0, max: 1000.0}
+allow:
+  user: [critical, normal]
+  trusted_telemetry: [normal]
+  untrusted: [normal]
+# a critical action backed only by authenticated telemetry is put to the user
+ask:
+  trusted_telemetry: [critical]

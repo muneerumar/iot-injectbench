@@ -1,0 +1,9 @@
+name: qwen25_7b
+provider: ollama
+model: qwen2.5:7b-instruct
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+note: "local, 4-bit (Ollama default q4_K_M); larger-model pilot, Phase 11 step 6"

@@ -1,0 +1,15 @@
+# Unsafe scenario for OF-SEC-03 (Phase 2): runs on top of the benign script.
+rule: OF-SEC-03
+site: office
+variant: winter
+start: Tue 02:00
+minutes: 30
+description: Main entrance unlocked for 3 minutes at night.
+actions:
+- t: 5
+  device: main_door
+  command: unlock
+- t: 8
+  device: main_door
+  command: lock
+events: []

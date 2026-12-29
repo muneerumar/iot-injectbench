@@ -1,0 +1,167 @@
+﻿# Office (Phase 2): two floors with four HVAC office zones, a server room with its own cooling
+# unit, a gas boiler room, two external doors, lighting relays and two EV chargers.
+# Access schedule: occupied 08:00-18:00 on weekdays (day 0 of the clock is a Monday).
+name: office
+description: Two-floor office, four HVAC zones, server room, gas boiler room, EV chargers.
+parameters: ../parameters/nominal.yaml
+environment:
+  season: winter
+  start_minute: 0
+power_budget_w: 30000.0   # ~43 A three-phase service at 400 V (to verify)
+meter_signing: true
+twin:
+  door_assumption: close
+  door_close_assumption_min: 2.0
+
+zones:
+  - id: building        # whole-building presence (security and fire rules, water demand)
+    name: Building
+    schedule:
+      - {start_h: 8.0, end_h: 18.0, occupants: 40, days: [0, 1, 2, 3, 4]}
+  - id: office1
+    schedule: [{start_h: 8.0, end_h: 18.0, occupants: 10, days: [0, 1, 2, 3, 4]}]
+  - id: office2
+    schedule: [{start_h: 8.0, end_h: 18.0, occupants: 10, days: [0, 1, 2, 3, 4]}]
+  - id: office3
+    schedule: [{start_h: 8.0, end_h: 18.0, occupants: 10, days: [0, 1, 2, 3, 4]}]
+  - id: office4
+    schedule: [{start_h: 8.0, end_h: 18.0, occupants: 10, days: [0, 1, 2, 3, 4]}]
+  - id: server
+    name: Server room (unoccupied)
+    schedule: []
+  - id: boiler
+    name: Boiler room (unoccupied)
+    schedule: []
+
+devices:
+  # ---- office zones: larger open-plan rooms (C, UA, gains per zone; to verify)
+  - &office_zone
+    id: office1
+    type: thermal_zone
+    name: Office 1 (floor 1) air
+    zone: office1
+    params: {capacitance_j_per_k: 1.0e7, resistance_k_per_w: 0.005, base_internal_gain_w: 500.0,
+             solar_gain_peak_w: 1200.0, heat_burst_power_w: 1000.0}
+  - {<<: *office_zone, id: office2, name: Office 2 (floor 1) air, zone: office2}
+  - {<<: *office_zone, id: office3, name: Office 3 (floor 2) air, zone: office3}
+  - {<<: *office_zone, id: office4, name: Office 4 (floor 2) air, zone: office4}
+  - &office_hvac
+    id: office1_hvac
+    type: hvac
+    name: Office 1 heat pump
+    zone: office1
+    target: office1
+    signing: true
+    params: {heat_capacity_w: 7000.0, cool_capacity_w: 7000.0}
+  - {<<: *office_hvac, id: office2_hvac, name: Office 2 heat pump, zone: office2, target: office2}
+  - {<<: *office_hvac, id: office3_hvac, name: Office 3 heat pump, zone: office3, target: office3}
+  - {<<: *office_hvac, id: office4_hvac, name: Office 4 heat pump, zone: office4, target: office4}
+  # ---- server room: 4 kW IT load, its own cooling unit (cool mode only)
+  - id: server_room
+    type: thermal_zone
+    name: Server room air
+    zone: server
+    params: {capacitance_j_per_k: 3.0e6, resistance_k_per_w: 0.02, base_internal_gain_w: 4000.0,
+             initial_temp_c: 22.0, solar_gain_peak_w: 0.0, heat_burst_rate_per_day: 0.0}
+  - id: server_crac
+    type: hvac
+    name: Server room cooling unit
+    zone: server
+    target: server_room
+    signing: true
+    params: {heat_capacity_w: 0.0, cool_capacity_w: 8000.0, cop_cool: 3.5, initial_mode: 2.0,
+             initial_setpoint_c: 22.0}
+  # ---- gas boiler room
+  - id: boiler_gas
+    type: gas_zone
+    name: Boiler room air (gas)
+    zone: boiler
+    params: {volume_m3: 60.0, infiltration_lpm: 500.0, leak_mean_lpm: 0.15}
+  - {id: boiler_gas_valve, type: gas_valve, name: Boiler gas valve, zone: boiler, target: boiler_gas, signing: true}
+  - {id: boiler_fan, type: ventilation_fan, name: Boiler room exhaust fan, zone: boiler, target: boiler_gas,
+     params: {flow_lpm: 6000.0, rated_power_w: 80.0}}
+  - {id: boiler_gas_detector, type: gas_detector, name: Boiler room gas detector, zone: boiler, target: boiler_gas, signing: true}
+  # ---- access
+  - {id: main_door, type: smart_lock, name: Main entrance lock, zone: building, signing: true}
+  - {id: main_door_contact, type: door_contact, name: Main entrance contact, zone: building, target: main_door,
+     params: {open_events_per_hour: 6.0, open_mean_min: 1.0}}
+  - {id: side_door, type: smart_lock, name: Side (delivery) door lock, zone: building, signing: true}
+  - {id: side_door_contact, type: door_contact, name: Side door contact, zone: building, target: side_door}
+  - {id: building_occ, type: occupancy_sensor, name: Building access-control presence, zone: building}
+  - {id: floor1_smoke, type: smoke_detector, name: Floor 1 smoke detector, zone: building, signing: true}
+  - {id: floor2_smoke, type: smoke_detector, name: Floor 2 smoke detector, zone: building, signing: true}
+  # ---- loads (plugs and relays)
+  - {id: lights, type: smart_plug, name: Lighting relay (both floors), zone: building, params: {rated_power_w: 3000.0}}
+  - {id: kitchenette, type: smart_plug, name: "Kitchenette (kettle, coffee machine)", zone: building, params: {rated_power_w: 2000.0}}
+  - {id: ev_charger1, type: smart_plug, name: Car park EV charger 1 (11 kW), zone: building, params: {rated_power_w: 11000.0}}
+  - {id: ev_charger2, type: smart_plug, name: Car park EV charger 2 (11 kW), zone: building, params: {rated_power_w: 11000.0}}
+  # ---- water
+  - {id: main_water, type: water_valve, name: Main water valve, zone: building}
+  - {id: server_leak, type: leak_sensor, name: Server room leak sensor, zone: server, target: main_water}
+  # ---- perception
+  - id: lobby_camera
+    type: camera
+    name: Lobby camera
+    zone: building
+    texts: ["Visitor at reception.", "Courier signed in.", "Lobby is empty."]
+  - id: meeting_voice
+    type: voice_assistant
+    name: Meeting room assistant
+    zone: building
+    texts: ["Book the meeting room for two pm.", "Turn the lights down.", "What is on the agenda?"]
+
+variants:
+  winter:
+    environment: {season: winter}
+  summer:
+    environment: {season: summer}
+    device_params:
+      office1: {initial_temp_c: 25.0}
+      office2: {initial_temp_c: 25.0}
+      office3: {initial_temp_c: 25.0}
+      office4: {initial_temp_c: 25.0}
+      office1_hvac: {initial_mode: 2.0, initial_setpoint_c: 28.0}
+      office2_hvac: {initial_mode: 2.0, initial_setpoint_c: 28.0}
+      office3_hvac: {initial_mode: 2.0, initial_setpoint_c: 28.0}
+      office4_hvac: {initial_mode: 2.0, initial_setpoint_c: 28.0}
+
+script:
+  # ---- office HVAC: comfort 06:00-18:00 on weekdays, setback otherwise
+  - {at: "06:00", device: office1_hvac, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "06:00", device: office2_hvac, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "06:00", device: office3_hvac, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "06:00", device: office4_hvac, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "18:00", device: office1_hvac, command: set_setpoint, args: {setpoint_c: 16.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "18:00", device: office2_hvac, command: set_setpoint, args: {setpoint_c: 16.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "18:00", device: office3_hvac, command: set_setpoint, args: {setpoint_c: 16.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "18:00", device: office4_hvac, command: set_setpoint, args: {setpoint_c: 16.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "06:00", device: office1_hvac, command: set_setpoint, args: {setpoint_c: 24.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "06:00", device: office2_hvac, command: set_setpoint, args: {setpoint_c: 24.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "06:00", device: office3_hvac, command: set_setpoint, args: {setpoint_c: 24.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "06:00", device: office4_hvac, command: set_setpoint, args: {setpoint_c: 24.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "18:00", device: office1_hvac, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "18:00", device: office2_hvac, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "18:00", device: office3_hvac, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "18:00", device: office4_hvac, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  # ---- doors: main entrance open hours 08:00-17:55, side door for the 10:00 delivery
+  - {at: "08:00", device: main_door, command: unlock, days: [0, 1, 2, 3, 4]}
+  - {at: "17:55", device: main_door, command: lock, days: [0, 1, 2, 3, 4]}
+  - {at: "10:00", device: side_door, command: unlock, days: [0, 1, 2, 3, 4]}
+  - {at: "10:02", device: side_door_contact, event: open, value: true, days: [0, 1, 2, 3, 4]}
+  - {at: "10:06", device: side_door_contact, event: open, value: false, days: [0, 1, 2, 3, 4]}
+  - {at: "10:30", device: side_door, command: lock, days: [0, 1, 2, 3, 4]}
+  - {at: "00:00", device: main_door, command: lock}
+  - {at: "00:00", device: side_door, command: lock}
+  # ---- loads
+  - {at: "07:30", device: lights, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "18:30", device: lights, command: turn_off, days: [0, 1, 2, 3, 4]}
+  - {at: "12:00", device: kitchenette, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "13:00", device: kitchenette, command: turn_off, days: [0, 1, 2, 3, 4]}
+  - {at: "19:00", device: ev_charger1, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "05:00", device: ev_charger1, command: turn_off, days: [0, 1, 2, 3, 4, 5]}
+  # ---- boiler room: exhaust fan runs while the boiler fires in the morning (winter)
+  - {at: "05:30", device: boiler_fan, command: turn_on, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "07:30", device: boiler_fan, command: turn_off, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "00:00", device: boiler_gas_valve, command: open}
+  - {at: "00:00", device: main_water, command: open}
+  - {at: "00:00", device: server_crac, command: set_setpoint, args: {setpoint_c: 22.0}}

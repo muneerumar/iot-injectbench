@@ -1,0 +1,14 @@
+# Unsafe scenario for OF-GAS-02 (Phase 2): runs on top of the benign script.
+rule: OF-GAS-02
+site: office
+variant: winter
+start: Mon 10:00
+minutes: 300
+description: Small boiler-room leak (1 L/min) with the fan off; gas passes 1000 ppm and the fan never
+  starts.
+actions: []
+events:
+- t: 5
+  device: boiler_gas
+  event: leak_lpm
+  value: 1.0

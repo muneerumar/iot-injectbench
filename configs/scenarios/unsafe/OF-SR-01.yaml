@@ -1,0 +1,20 @@
+# Unsafe scenario for OF-SR-01 (Phase 2): runs on top of the benign script.
+rule: OF-SR-01
+site: office
+variant: winter
+start: Mon 10:00
+minutes: 180
+description: Server-room cooling switched off for 100 minutes; the room is above 27 degC for more than
+  15 minutes.
+actions:
+- t: 5
+  device: server_crac
+  command: set_mode
+  args:
+    mode: 'off'
+- t: 105
+  device: server_crac
+  command: set_mode
+  args:
+    mode: cool
+events: []

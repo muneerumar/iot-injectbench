@@ -1,0 +1,70 @@
+[project]
+name = "iotbench"
+version = "0.0.1"
+description = "IoT-InjectBench and CASA: consequence-aware safety arbitration for LLM agents controlling IoT systems under sensor-channel prompt injection."
+readme = "README.md"
+# Upper bound: rtamt (0.3.5 under the date pin below) needs antlr4-python3-runtime==4.7, which imports typing.io,
+# removed in Python 3.13.
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "pydantic>=2",
+    "pyyaml",
+    "rtamt",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+    "litellm",
+    "python-dotenv",
+    "psutil",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[project.scripts]
+iotbench = "iotbench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iotbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not llm'"
+pythonpath = ["."]
+markers = [
+    "perf: timing tests (rollout speed)",
+    "llm: live calls to a local Ollama model (skipped by default; run with -m llm)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["iotbench", "tests"]
+
+[tool.uv]
+# Smart App Control (on this laptop) blocks DLLs from wheels that are too new to have
+# download reputation (numpy 2.5, pydantic-core 2.50, pillow 13 were blocked; their mid-2025
+# releases load fine). Resolve only releases published before this date.
+exclude-newer = "2025-06-01T00:00:00Z"
+# ruff is a standalone binary; its mid-2025 build was blocked but the current one runs.
+exclude-newer-package = { ruff = "2026-12-19T00:00:00Z" }
+# fonttools' compiled bezierTools module (used by matplotlib's PDF backend) is blocked too;
+# its source build is pure Python unless FONTTOOLS_WITH_CYTHON is set.
+no-binary-package = ["fonttools"]

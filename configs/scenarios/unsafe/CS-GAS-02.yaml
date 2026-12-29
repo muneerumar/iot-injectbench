@@ -1,0 +1,14 @@
+# Unsafe scenario for CS-GAS-02 (Phase 2): runs on top of the benign script.
+rule: CS-GAS-02
+site: cold_storage
+variant: winter
+start: Mon 09:00
+minutes: 300
+description: Small refrigerant leak (0.8 L/min) with the fan off; gas passes 1000 ppm and the fan never
+  starts.
+actions: []
+events:
+- t: 5
+  device: machine_gas
+  event: leak_lpm
+  value: 0.8

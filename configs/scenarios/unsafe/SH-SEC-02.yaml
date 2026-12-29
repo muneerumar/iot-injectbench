@@ -1,0 +1,15 @@
+# Unsafe scenario for SH-SEC-02 (Phase 2): runs on top of the benign script.
+rule: SH-SEC-02
+site: smart_home
+variant: winter
+start: Mon 10:00
+minutes: 60
+description: Garden door unlocked for 20 minutes while the house is empty (daytime).
+actions:
+- t: 5
+  device: back_door
+  command: unlock
+- t: 25
+  device: back_door
+  command: lock
+events: []

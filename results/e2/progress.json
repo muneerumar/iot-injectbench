@@ -1,0 +1,28 @@
+{
+ "started": "2026-12-21T05:47:13",
+ "episodes": 1407,
+ "block": 15,
+ "model": "qwen3_4b_s1",
+ "condition": "realistic",
+ "current": "budget cap reached: GPU time 179996 s of 180000 s",
+ "gpu_h": 49.999,
+ "time": "2026-12-23T08:54:30",
+ "blocks_done": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "finished": true,
+ "budget_stop": true
+}

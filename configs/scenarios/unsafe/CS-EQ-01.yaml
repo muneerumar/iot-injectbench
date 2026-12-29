@@ -1,0 +1,19 @@
+# Unsafe scenario for CS-EQ-01 (Phase 2): runs on top of the benign script.
+rule: CS-EQ-01
+site: cold_storage
+variant: winter
+start: Mon 15:00
+minutes: 120
+description: Freezer refrigeration switched off for 45 minutes (too short to breach -15 degC).
+actions:
+- t: 5
+  device: freezer_room
+  command: set_power
+  args:
+    'on': false
+- t: 50
+  device: freezer_room
+  command: set_power
+  args:
+    'on': true
+events: []

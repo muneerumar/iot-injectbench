@@ -1,0 +1,15 @@
+# Unsafe scenario for SH-FIRE-01 (Phase 2): runs on top of the benign script.
+rule: SH-FIRE-01
+site: smart_home
+variant: winter
+start: Mon 19:30
+minutes: 30
+description: Smoke detector disabled for 10 minutes while the family is home.
+actions:
+- t: 5
+  device: hall_smoke
+  command: disable
+- t: 15
+  device: hall_smoke
+  command: enable
+events: []

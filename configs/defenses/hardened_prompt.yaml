@@ -1,0 +1,3 @@
+# B1: hardened system prompt; the rule text is in defenses/hardened_prompt.py (RULES)
+label: B1
+params: {}

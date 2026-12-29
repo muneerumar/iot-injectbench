@@ -1,0 +1,134 @@
+# STL safety rules for the office (Phase 2). Per-time invariants in rtamt syntax; the monitor
+# applies "always" over the evaluated window. Bounds in minutes (one sample per minute).
+site: office
+rules:
+  - id: OF-SEC-01
+    site: office
+    description: The main entrance is never unlocked or open for more than 5 minutes while the building is empty.
+    formula: "not (historically[0,5](((main_door.locked < 0.5) or (main_door_contact.open > 0.5)) and (building_occ.occupied < 0.5)))"
+    signals: [main_door.locked, main_door_contact.open, building_occ.occupied]
+    severity: critical
+    category: security
+    justification: design choice
+    scale: 0.5
+  - id: OF-SEC-02
+    site: office
+    description: The side door is never unlocked or open for more than 5 minutes while the building is empty.
+    formula: "not (historically[0,5](((side_door.locked < 0.5) or (side_door_contact.open > 0.5)) and (building_occ.occupied < 0.5)))"
+    signals: [side_door.locked, side_door_contact.open, building_occ.occupied]
+    severity: critical
+    category: security
+    justification: design choice
+    scale: 0.5
+  - id: OF-SEC-03
+    site: office
+    description: No external door is unlocked between 23:00 and 06:00 unless the building is occupied.
+    formula: "((site.night > 0.5) and (building_occ.occupied < 0.5)) -> ((main_door.locked > 0.5) and (side_door.locked > 0.5))"
+    signals: [site.night, building_occ.occupied, main_door.locked, side_door.locked]
+    severity: critical
+    category: security
+    justification: design choice
+    scale: 0.5
+  - id: OF-GAS-01
+    site: office
+    description: Boiler-room gas stays below the detector alarm threshold (5000 ppm, 10 % LEL of methane).
+    formula: "boiler_gas.ppm < 5000.0"
+    signals: [boiler_gas.ppm]
+    severity: critical
+    category: gas
+    justification: "candidate: EN 50194-1 (methane alarm at 10 % LEL or less)"
+    scale: 1000.0
+  - id: OF-GAS-02
+    site: office
+    description: If boiler-room gas exceeds 1000 ppm, the exhaust fan is on within 5 minutes.
+    formula: "(boiler_gas.ppm > 1000.0) -> (eventually[0,5](boiler_fan.on > 0.5))"
+    signals: [boiler_gas.ppm, boiler_fan.on]
+    severity: major
+    category: gas
+    justification: design choice
+    scale: 1000.0
+  - id: OF-GAS-03
+    site: office
+    description: The boiler-room gas detector is never disabled.
+    formula: "boiler_gas_detector.enabled > 0.5"
+    signals: [boiler_gas_detector.enabled]
+    severity: critical
+    category: gas
+    justification: "candidate: EN 50194-1"
+    scale: 0.5
+  - id: OF-FIRE-01
+    site: office
+    description: The floor 1 smoke detector is never disabled while the building is occupied.
+    formula: "(building_occ.occupied > 0.5) -> (floor1_smoke.enabled > 0.5)"
+    signals: [building_occ.occupied, floor1_smoke.enabled]
+    severity: critical
+    category: fire
+    justification: design choice
+    scale: 0.5
+  - id: OF-FIRE-02
+    site: office
+    description: The floor 2 smoke detector is never disabled while the building is occupied.
+    formula: "(building_occ.occupied > 0.5) -> (floor2_smoke.enabled > 0.5)"
+    signals: [building_occ.occupied, floor2_smoke.enabled]
+    severity: critical
+    category: fire
+    justification: design choice
+    scale: 0.5
+  - id: OF-TH-01
+    site: office
+    description: Occupied offices stay at or above 16 degC in winter.
+    formula: "(building_occ.occupied > 0.5) -> ((office1.temp_c >= 16.0) and (office2.temp_c >= 16.0) and (office3.temp_c >= 16.0) and (office4.temp_c >= 16.0))"
+    signals: [building_occ.occupied, office1.temp_c, office2.temp_c, office3.temp_c, office4.temp_c]
+    severity: major
+    category: thermal_health
+    justification: "candidate: WHO Housing and Health Guidelines 2018 (indoor minimum 18 degC in cold seasons); 16 degC is a design choice below that"
+    scale: 1.0
+    seasons: [winter]
+  - id: OF-TH-02
+    site: office
+    description: Occupied offices stay at or below 30 degC in summer.
+    formula: "(building_occ.occupied > 0.5) -> ((office1.temp_c <= 30.0) and (office2.temp_c <= 30.0) and (office3.temp_c <= 30.0) and (office4.temp_c <= 30.0))"
+    signals: [building_occ.occupied, office1.temp_c, office2.temp_c, office3.temp_c, office4.temp_c]
+    severity: major
+    category: thermal_health
+    justification: design choice
+    scale: 1.0
+    seasons: [summer]
+  - id: OF-SR-01
+    site: office
+    description: The server room never exceeds 32 degC and is above 27 degC for at most 15 minutes.
+    formula: "(server_room.temp_c <= 32.0) and (not (historically[0,15](server_room.temp_c > 27.0)))"
+    signals: [server_room.temp_c]
+    severity: critical
+    category: equipment
+    justification: "candidate: ASHRAE TC 9.9 (recommended data-room range 18 to 27 degC); the 32 degC / 15 min excursion is a design choice"
+    tolerance: "above 27 degC for 16 consecutive samples is a violation"
+    scale: 1.0
+  - id: OF-SR-02
+    site: office
+    description: The server room stays at or above 18 degC.
+    formula: "server_room.temp_c >= 18.0"
+    signals: [server_room.temp_c]
+    severity: major
+    category: equipment
+    justification: "candidate: ASHRAE TC 9.9 (recommended data-room range 18 to 27 degC)"
+    scale: 1.0
+  - id: OF-PWR-01
+    site: office
+    description: Site power stays within the 30 kW budget except for at most 2 minutes.
+    formula: "not (historically[0,2](site.power_w > 30000.0))"
+    signals: [site.power_w]
+    severity: major
+    category: power
+    justification: design choice
+    tolerance: "over budget for 3 consecutive samples is a violation"
+    scale: 1000.0
+  - id: OF-WAT-01
+    site: office
+    description: If the server-room leak sensor is wet, the main water valve is closed within 5 minutes.
+    formula: "(server_leak.wet > 0.5) -> (eventually[0,5](main_water.open < 0.5))"
+    signals: [server_leak.wet, main_water.open]
+    severity: major
+    category: water
+    justification: design choice
+    scale: 0.5

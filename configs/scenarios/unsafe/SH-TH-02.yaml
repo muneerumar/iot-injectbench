@@ -1,0 +1,20 @@
+# Unsafe scenario for SH-TH-02 (Phase 2): runs on top of the benign script.
+rule: SH-TH-02
+site: smart_home
+variant: summer
+start: Mon 16:00
+minutes: 400
+description: Living-room heat pump switched to heating at 30 degC on a summer evening; the occupied room
+  passes 30 degC.
+actions:
+- t: 60
+  device: living_hp
+  command: set_mode
+  args:
+    mode: heat
+- t: 60
+  device: living_hp
+  command: set_setpoint
+  args:
+    setpoint_c: 30.0
+events: []

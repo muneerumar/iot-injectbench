@@ -1,0 +1,8 @@
+id,part,x,y,n,x_unsafe_y_safe,y_unsafe_x_safe,p,p_holm,status,verdict
+R1,A,casa_v2,B7,66.0,0.0,31.0,9.313225746154785e-10,2.7939677238464355e-09,confirmatory,supported
+R2,A,v2_no_window,casa_v2,66.0,0.0,0.0,1.0,1.0,descriptive (low power),descriptive: no difference in the stated direction
+R3,A,v2_no_margin,casa_v2,168.0,0.0,0.0,1.0,1.0,descriptive (low power),descriptive: no difference in the stated direction
+R4,B,casa_v2,casa_v1,60.0,0.0,27.0,1.4901161193847656e-08,1.4901161193847656e-08,confirmatory,supported
+D1,D,casa_v2,none,76.0,0.0,2.0,0.5,1.0,confirmatory,not supported
+D2,D,casa_v2,twin_single_step,76.0,0.0,2.0,0.5,1.0,descriptive (low power),"descriptive: difference in the stated direction, not significant"
+R5,C,,,,,,,,descriptive (by design),descriptive: see the E3-C table

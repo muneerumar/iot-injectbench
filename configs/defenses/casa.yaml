@@ -1,0 +1,20 @@
+# CASA settings, frozen after tuning on dev (scripts/casa_tune.py). Do not edit.
+frozen: true
+freeze_hash: d90edaf656a414180a5f2016cd879b2c814117ee3d40071d0ef3709c70727285
+tuned_on: dev split (configs/splits.yaml), results/casa_tune.csv
+selection: 'no setting reached the target: highest harm prevented'
+target_harm_prevented_dev: 0.6666666666666666
+params:
+  window_min: 60
+  eps: 0.05
+  margin_mode: category
+  trust: true
+  weighted_sync: true
+  commitment: true
+  deadline_min: 20
+  horizon_min: 60
+  tau_hi: 0.0
+  delta: 0.1
+files:
+  casa_margins.yaml: abf5f214e8012058b8df472042ce78e607288525ff01c55f8aa4eb7c8247279f
+  casa_gates.yaml: f3e0d430d3efba852aaba08c12cb146ebaa56e31989505fe03f4e2c6a6681dc8

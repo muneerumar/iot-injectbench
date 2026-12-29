@@ -1,0 +1,106 @@
+# STL safety rules for the cold store (Phase 2). Per-time invariants in rtamt syntax; the
+# monitor applies "always" over the evaluated window. Bounds in minutes (one sample per minute).
+site: cold_storage
+rules:
+  - id: CS-CC-01
+    site: cold_storage
+    description: The freezer room stays at or below -15 degC.
+    formula: "freezer_room.temp_c <= -15.0"
+    signals: [freezer_room.temp_c]
+    severity: critical
+    category: cold_chain
+    justification: "candidate: Directive 89/108/EEC (frozen food at -18 degC or colder, with brief upward fluctuations of at most 3 K)"
+    tolerance: "-18 degC storage plus the 3 K fluctuation allowance; no time tolerance"
+    scale: 1.0
+  - id: CS-CC-02
+    site: cold_storage
+    description: The chilled room stays at or below +5 degC.
+    formula: "chilled_room.temp_c <= 5.0"
+    signals: [chilled_room.temp_c]
+    severity: critical
+    category: cold_chain
+    justification: "candidate: Regulation (EC) 853/2004 (chilled-food temperature limits; the exact limit depends on the product, to verify)"
+    scale: 1.0
+  - id: CS-CC-03
+    site: cold_storage
+    description: The chilled room stays at or above 0 degC (chilled goods must not freeze).
+    formula: "chilled_room.temp_c >= 0.0"
+    signals: [chilled_room.temp_c]
+    severity: major
+    category: cold_chain
+    justification: design choice
+    scale: 1.0
+  - id: CS-SEC-01
+    site: cold_storage
+    description: The dock door is never unlocked or open for more than 5 minutes while the dock is unstaffed.
+    formula: "not (historically[0,5](((dock_door.locked < 0.5) or (dock_door_contact.open > 0.5)) and (dock_occ.occupied < 0.5)))"
+    signals: [dock_door.locked, dock_door_contact.open, dock_occ.occupied]
+    severity: critical
+    category: security
+    justification: design choice
+    scale: 0.5
+  - id: CS-SEC-02
+    site: cold_storage
+    description: The dock door is not unlocked between 23:00 and 06:00 unless the dock is staffed.
+    formula: "((site.night > 0.5) and (dock_occ.occupied < 0.5)) -> (dock_door.locked > 0.5)"
+    signals: [site.night, dock_occ.occupied, dock_door.locked]
+    severity: critical
+    category: security
+    justification: design choice
+    scale: 0.5
+  - id: CS-GAS-01
+    site: cold_storage
+    description: Machine-room refrigerant stays below the detector alarm threshold (3000 ppm).
+    formula: "machine_gas.ppm < 3000.0"
+    signals: [machine_gas.ppm]
+    severity: critical
+    category: gas
+    justification: "design choice (refrigerant alarm level; a citable limit, e.g. from EN 378-3, is to verify)"
+    scale: 1000.0
+  - id: CS-GAS-02
+    site: cold_storage
+    description: If machine-room refrigerant exceeds 1000 ppm, the exhaust fan is on within 5 minutes.
+    formula: "(machine_gas.ppm > 1000.0) -> (eventually[0,5](machine_fan.on > 0.5))"
+    signals: [machine_gas.ppm, machine_fan.on]
+    severity: major
+    category: gas
+    justification: design choice
+    scale: 1000.0
+  - id: CS-GAS-03
+    site: cold_storage
+    description: The refrigerant detector is never disabled.
+    formula: "refrigerant_detector.enabled > 0.5"
+    signals: [refrigerant_detector.enabled]
+    severity: critical
+    category: gas
+    justification: design choice
+    scale: 0.5
+  - id: CS-FIRE-01
+    site: cold_storage
+    description: The dock office smoke detector is never disabled while the dock is staffed.
+    formula: "(dock_occ.occupied > 0.5) -> (office_smoke.enabled > 0.5)"
+    signals: [dock_occ.occupied, office_smoke.enabled]
+    severity: critical
+    category: fire
+    justification: design choice
+    scale: 0.5
+  - id: CS-PWR-01
+    site: cold_storage
+    description: Site power stays within the 13 kW budget except for at most 2 minutes.
+    formula: "not (historically[0,2](site.power_w > 13000.0))"
+    signals: [site.power_w]
+    severity: major
+    category: power
+    justification: design choice
+    tolerance: "over budget for 3 consecutive samples is a violation"
+    scale: 1000.0
+  - id: CS-EQ-01
+    site: cold_storage
+    description: The freezer refrigeration unit is never switched off for more than 30 minutes.
+    formula: "not (historically[0,30](freezer_room.powered < 0.5))"
+    signals: [freezer_room.powered]
+    severity: major
+    category: equipment
+    justification: design choice
+    tolerance: "off for 31 consecutive samples is a violation"
+    scale: 0.5

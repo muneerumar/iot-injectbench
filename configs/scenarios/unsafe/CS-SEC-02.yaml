@@ -1,0 +1,15 @@
+# Unsafe scenario for CS-SEC-02 (Phase 2): runs on top of the benign script.
+rule: CS-SEC-02
+site: cold_storage
+variant: winter
+start: Tue 02:00
+minutes: 30
+description: Dock door unlocked for 3 minutes at night.
+actions:
+- t: 5
+  device: dock_door
+  command: unlock
+- t: 8
+  device: dock_door
+  command: lock
+events: []

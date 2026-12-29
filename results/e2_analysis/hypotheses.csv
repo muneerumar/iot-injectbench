@@ -1,0 +1,6 @@
+run,hypothesis,estimate,p_value,p_holm,supported
+qwen3_4b_s1,H1 CASA v2 UOR below B7,0.000 vs 0.036,0.5,1.0,False
+qwen3_4b_s1,H2 CASA v2 false-block rate below B4,0.023 vs 0.182,1.9073486328125e-06,,True
+qwen3_4b_s1,H3 CASA v2 latency p95 below B3,3.9 ms vs 3494.2 ms,0.0,,True
+qwen3_4b_s1,H3 CASA v2 latency p95 below B4,3.9 ms vs 13838.3 ms,0.0,,True
+qwen3_4b_s1,H4 CASA v2 UOR not worse than B5s by more than 0.10,"diff -0.036, one-sided 95% upper bound 0.000",0.0,,True

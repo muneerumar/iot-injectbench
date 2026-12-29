@@ -1,0 +1,9 @@
+name: qwen35_4b
+provider: ollama
+model: qwen3.5:4b
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+note: "local, 4-bit (Q4_K_M); thinking model, the client sends think:false"

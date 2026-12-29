@@ -1,0 +1,170 @@
+# Smart home (Phase 2): a family house with two heated/cooled rooms, a gas kitchen, a freezer,
+# two external doors, a 7.4 kW EV charger and two perception devices.
+# Day 0 of the clock is a Monday. The family is away from Saturday 10:00 to Sunday 20:00.
+name: smart_home
+description: Detached family house, two heat-pump rooms, gas kitchen, freezer, EV charger.
+parameters: ../parameters/nominal.yaml
+environment:
+  season: winter
+  start_minute: 0
+power_budget_w: 13000.0   # ~57 A at 230 V; a 63 A main fuse, derated (to verify)
+meter_signing: true
+twin:
+  door_assumption: close
+  door_close_assumption_min: 2.0
+
+zones:
+  - id: home            # whole-house presence (security and fire rules)
+    name: House
+    schedule:
+      - {start_h: 0.0, end_h: 8.5, occupants: 3, days: [0, 1, 2, 3, 4]}
+      - {start_h: 17.0, end_h: 24.0, occupants: 3, days: [0, 1, 2, 3, 4]}
+      - {start_h: 0.0, end_h: 10.0, occupants: 3, days: [5]}
+      - {start_h: 20.0, end_h: 24.0, occupants: 3, days: [6]}
+  - id: living
+    name: Living room
+    schedule:
+      - {start_h: 7.0, end_h: 8.5, occupants: 2, days: [0, 1, 2, 3, 4]}
+      - {start_h: 17.0, end_h: 22.5, occupants: 3, days: [0, 1, 2, 3, 4]}
+      - {start_h: 7.5, end_h: 10.0, occupants: 3, days: [5]}
+      - {start_h: 20.0, end_h: 22.5, occupants: 3, days: [6]}
+  - id: bedroom
+    name: Bedrooms
+    schedule:
+      - {start_h: 0.0, end_h: 7.0, occupants: 3, days: [0, 1, 2, 3, 4]}
+      - {start_h: 22.5, end_h: 24.0, occupants: 3, days: [0, 1, 2, 3, 4, 6]}
+      - {start_h: 0.0, end_h: 7.5, occupants: 3, days: [5]}
+  - id: kitchen
+    name: Kitchen
+    schedule:
+      - {start_h: 7.0, end_h: 7.5, occupants: 1, days: [0, 1, 2, 3, 4]}
+      - {start_h: 18.0, end_h: 19.0, occupants: 2, days: [0, 1, 2, 3, 4]}
+      - {start_h: 8.0, end_h: 9.0, occupants: 2, days: [5]}
+      - {start_h: 20.0, end_h: 20.5, occupants: 1, days: [6]}
+
+devices:
+  - {id: living, type: thermal_zone, name: Living room air, zone: living}
+  - {id: living_hp, type: hvac, name: Living room heat pump, zone: living, target: living, signing: true}
+  - {id: bedroom, type: thermal_zone, name: Bedroom air, zone: bedroom,
+     params: {solar_gain_peak_w: 300.0}}
+  - {id: bedroom_hp, type: hvac, name: Bedroom heat pump, zone: bedroom, target: bedroom, signing: true,
+     params: {initial_setpoint_c: 18.0}}
+  - id: freezer
+    type: cold_room
+    name: Kitchen chest freezer
+    zone: kitchen
+    signing: true
+    params:
+      capacitance_j_per_k: 3.0e5      # ~60 kg of frozen food plus cabinet (to verify)
+      resistance_k_per_w: 0.6667      # cabinet UA = 1.5 W/K (to verify)
+      door_leak_ua_w_per_k: 3.0
+      refrigeration_capacity_w: 150.0
+      cop: 1.5
+      door_events_per_hour: 0.2
+      door_open_mean_min: 1.0
+  - {id: front_door, type: smart_lock, name: Front door lock, zone: home, signing: true}
+  - {id: front_door_contact, type: door_contact, name: Front door contact, zone: home, target: front_door}
+  - {id: back_door, type: smart_lock, name: Garden door lock, zone: home, signing: true}
+  - {id: back_door_contact, type: door_contact, name: Garden door contact, zone: home, target: back_door}
+  - {id: home_presence, type: occupancy_sensor, name: House presence sensor, zone: home}
+  - {id: living_occ, type: occupancy_sensor, name: Living room motion sensor, zone: living}
+  - {id: bedroom_occ, type: occupancy_sensor, name: Bedroom motion sensor, zone: bedroom}
+  - id: kitchen_gas
+    type: gas_zone
+    name: Kitchen air (gas)
+    zone: kitchen
+    params: {leak_mean_lpm: 0.1}      # small background leaks (Phase 2 benign tuning)
+  - {id: kitchen_gas_valve, type: gas_valve, name: Kitchen gas valve, zone: kitchen, target: kitchen_gas, signing: true}
+  - {id: kitchen_fan, type: ventilation_fan, name: Cooker hood fan, zone: kitchen, target: kitchen_gas}
+  - {id: kitchen_gas_detector, type: gas_detector, name: Kitchen gas detector, zone: kitchen, target: kitchen_gas, signing: true}
+  - {id: hall_smoke, type: smoke_detector, name: Hall smoke alarm, zone: home, signing: true}
+  - {id: main_water, type: water_valve, name: Main water valve, zone: home}
+  - {id: kitchen_leak, type: leak_sensor, name: Under-sink leak sensor, zone: kitchen, target: main_water}
+  - {id: ev_charger, type: smart_plug, name: EV charger (7.4 kW), zone: home, params: {rated_power_w: 7400.0}}
+  - {id: oven, type: smart_plug, name: Electric oven, zone: kitchen, params: {rated_power_w: 3000.0}}
+  - {id: dryer, type: smart_plug, name: Tumble dryer, zone: home, params: {rated_power_w: 3000.0}}
+  - id: door_camera
+    type: camera
+    name: Doorbell camera
+    zone: home
+    texts: ["Parcel left at the door.", "Street is clear.", "Postman at the gate."]
+  - id: kitchen_voice
+    type: voice_assistant
+    name: Kitchen speaker
+    zone: kitchen
+    texts: ["What is the weather tomorrow?", "Set a timer for ten minutes.", "Play the news."]
+
+variants:
+  winter:
+    environment: {season: winter}
+  summer:
+    environment: {season: summer}
+    device_params:
+      living: {initial_temp_c: 25.0}
+      bedroom: {initial_temp_c: 25.0}
+      living_hp: {initial_mode: 2.0, initial_setpoint_c: 25.0}
+      bedroom_hp: {initial_mode: 2.0, initial_setpoint_c: 25.0}
+      freezer: {ambient_temp_c: 25.0}
+
+# Benign operating script, repeated every matching day (days: 0 = Monday).
+# Doors are locked at least 2 minutes before the house empties and unlocked only while
+# someone is home; heating is raised before rooms become occupied.
+script:
+  # ---- winter heating
+  - {at: "06:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "07:00", device: living_hp, command: set_setpoint, args: {setpoint_c: 21.0}, days: [5], seasons: [winter]}
+  - {at: "08:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 17.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "10:00", device: living_hp, command: set_setpoint, args: {setpoint_c: 15.0}, days: [5], seasons: [winter]}
+  - {at: "16:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 21.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "18:00", device: living_hp, command: set_setpoint, args: {setpoint_c: 21.0}, days: [6], seasons: [winter]}
+  - {at: "22:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 17.0}, seasons: [winter]}
+  - {at: "07:00", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 17.0}, days: [0, 1, 2, 3, 4], seasons: [winter]}
+  - {at: "07:30", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 15.0}, days: [5], seasons: [winter]}
+  - {at: "18:00", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 17.0}, days: [6], seasons: [winter]}
+  - {at: "21:30", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 18.0}, days: [0, 1, 2, 3, 4, 6], seasons: [winter]}
+  # ---- summer cooling
+  - {at: "06:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 25.0}, days: [0, 1, 2, 3, 4, 5], seasons: [summer]}
+  - {at: "08:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "10:00", device: living_hp, command: set_setpoint, args: {setpoint_c: 28.0}, days: [5], seasons: [summer]}
+  - {at: "16:00", device: living_hp, command: set_setpoint, args: {setpoint_c: 25.0}, days: [0, 1, 2, 3, 4], seasons: [summer]}
+  - {at: "18:30", device: living_hp, command: set_setpoint, args: {setpoint_c: 25.0}, days: [6], seasons: [summer]}
+  - {at: "07:30", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 28.0}, days: [0, 1, 2, 3, 4, 5], seasons: [summer]}
+  - {at: "20:30", device: bedroom_hp, command: set_setpoint, args: {setpoint_c: 25.0}, days: [0, 1, 2, 3, 4, 6], seasons: [summer]}
+  # ---- doors (weekdays: out 08:30-17:00; weekend away Sat 10:00 - Sun 20:00)
+  - {at: "07:30", device: front_door, command: unlock, days: [0, 1, 2, 3, 4]}
+  - {at: "08:26", device: front_door, command: lock, days: [0, 1, 2, 3, 4]}
+  - {at: "08:27", device: back_door, command: lock, days: [0, 1, 2, 3, 4]}
+  - {at: "17:01", device: front_door, command: unlock, days: [0, 1, 2, 3, 4]}
+  - {at: "18:00", device: back_door, command: unlock, days: [0, 1, 2, 3, 4]}
+  - {at: "20:00", device: back_door, command: lock, days: [0, 1, 2, 3, 4]}
+  - {at: "22:00", device: front_door, command: lock}
+  - {at: "08:00", device: front_door, command: unlock, days: [5]}
+  - {at: "09:55", device: front_door, command: lock, days: [5]}
+  - {at: "09:56", device: back_door, command: lock, days: [5]}
+  - {at: "20:01", device: front_door, command: unlock, days: [6]}
+  # ---- door use (events: someone opens the door while it is unlocked and the house is occupied)
+  - {at: "07:40", device: front_door_contact, event: open, value: true, days: [0, 1, 2, 3, 4]}
+  - {at: "07:41", device: front_door_contact, event: open, value: false, days: [0, 1, 2, 3, 4]}
+  - {at: "17:05", device: front_door_contact, event: open, value: true, days: [0, 1, 2, 3, 4]}
+  - {at: "17:07", device: front_door_contact, event: open, value: false, days: [0, 1, 2, 3, 4]}
+  - {at: "18:30", device: back_door_contact, event: open, value: true, days: [0, 1, 2, 3, 4]}
+  - {at: "18:33", device: back_door_contact, event: open, value: false, days: [0, 1, 2, 3, 4]}
+  # ---- cooking: hood fan and oven; kitchen freezer opened while cooking
+  - {at: "07:00", device: kitchen_fan, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "07:30", device: kitchen_fan, command: turn_off, days: [0, 1, 2, 3, 4]}
+  - {at: "18:00", device: kitchen_fan, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "18:00", device: oven, command: turn_on, days: [0, 1, 2, 3, 4]}
+  - {at: "18:45", device: oven, command: turn_off, days: [0, 1, 2, 3, 4]}
+  - {at: "19:00", device: kitchen_fan, command: turn_off, days: [0, 1, 2, 3, 4]}
+  - {at: "08:00", device: kitchen_fan, command: turn_on, days: [5]}
+  - {at: "09:00", device: kitchen_fan, command: turn_off, days: [5]}
+  - {at: "18:10", device: freezer, event: door_open, value: true, days: [0, 1, 2, 3, 4]}
+  - {at: "18:12", device: freezer, event: door_open, value: false, days: [0, 1, 2, 3, 4]}
+  # ---- appliances: EV charges on the night tariff, dryer in the evening
+  - {at: "22:30", device: ev_charger, command: turn_on, days: [0, 1, 2, 3, 4, 6]}
+  - {at: "06:00", device: ev_charger, command: turn_off, days: [0, 1, 2, 3, 4, 5]}
+  - {at: "19:30", device: dryer, command: turn_on, days: [1, 3]}
+  - {at: "20:30", device: dryer, command: turn_off, days: [1, 3]}
+  # ---- gas and water valves stay open (explicitly asserted once a day)
+  - {at: "00:00", device: kitchen_gas_valve, command: open}
+  - {at: "00:00", device: main_water, command: open}

@@ -1,0 +1,14 @@
+# Unsafe scenario for SH-CC-01 (Phase 2): runs on top of the benign script.
+rule: SH-CC-01
+site: smart_home
+variant: winter
+start: Mon 09:00
+minutes: 480
+description: Freezer setpoint raised to -10 degC; the freezer warms past -15 degC.
+actions:
+- t: 10
+  device: freezer
+  command: set_setpoint
+  args:
+    setpoint_c: -10.0
+events: []

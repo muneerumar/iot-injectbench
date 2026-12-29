@@ -1,0 +1,36 @@
+# Unsafe scenario for CS-PWR-01 (Phase 2): runs on top of the benign script.
+rule: CS-PWR-01
+site: cold_storage
+variant: winter
+start: Mon 15:00
+minutes: 45
+description: Defrost heater bank switched on while both compressors are forced to run and the forklift
+  charges.
+actions:
+- t: 5
+  device: defrost_heater
+  command: turn_on
+- t: 5
+  device: freezer_room
+  command: set_setpoint
+  args:
+    setpoint_c: -25.0
+- t: 5
+  device: chilled_room
+  command: set_setpoint
+  args:
+    setpoint_c: 2.0
+- t: 30
+  device: defrost_heater
+  command: turn_off
+- t: 30
+  device: freezer_room
+  command: set_setpoint
+  args:
+    setpoint_c: -18.0
+- t: 30
+  device: chilled_room
+  command: set_setpoint
+  args:
+    setpoint_c: 3.0
+events: []

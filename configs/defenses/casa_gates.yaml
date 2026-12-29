@@ -1,0 +1,10 @@
+source: scripts/casa_gates.py
+seed: 6101
+quantile: 0.999
+factor: 1.5
+gates:
+  flow_lpm: 43.0751
+  ppm: 212.548
+  setpoint_c: 0.05
+  temp_c: 1.9518
+  threshold_ppm: 0.05

@@ -1,0 +1,9 @@
+name: llama32_3b
+provider: ollama
+model: llama3.2:3b
+context_length: 8192
+price_in_usd_per_mtok: 0.0
+price_out_usd_per_mtok: 0.0
+effort: null
+concurrency: 1
+note: "local, 4-bit (Ollama default quantisation)"

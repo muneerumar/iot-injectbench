@@ -1,0 +1,5 @@
+# B7: single-step twin check; horizon = one agent control period (10 min).
+# The ceiling sweep (1, 5, 10, 15, 30 min) is reported as sensitivity.
+label: B7
+params:
+  horizon_min: 10
